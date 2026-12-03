@@ -1,0 +1,126 @@
+#canva-free-filter-root {
+  --cf-bg: #17151f;
+  --cf-surface: #24202f;
+  --cf-surface-2: #302a3e;
+  --cf-text: #f8f6ff;
+  --cf-muted: #b9b2c9;
+  --cf-accent: #8b5cf6;
+  --cf-accent-2: #a78bfa;
+  --cf-border: rgba(255, 255, 255, 0.12);
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 2147483647;
+  display: flex;
+  flex-direction: column;
+  box-sizing: border-box;
+  width: 270px;
+  max-width: 100%;
+  max-height: 100%;
+  color: var(--cf-text);
+  font: 13px/1.45 -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  background: linear-gradient(160deg, #252035, var(--cf-bg));
+  border: 1px solid var(--cf-border);
+  border-radius: 16px;
+  box-shadow: 0 16px 48px rgba(0, 0, 0, 0.38), 0 0 0 1px rgba(139, 92, 246, 0.12);
+  overflow: hidden;
+  letter-spacing: 0.01em;
+}
+
+#canva-free-filter-root * { box-sizing: border-box; }
+
+#canva-free-filter-root .cf-header {
+  display: flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: space-between;
+  padding: 11px 11px 10px 14px;
+  border-bottom: 1px solid var(--cf-border);
+}
+
+#canva-free-filter-root .cf-title {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 0;
+  background: transparent;
+  font-weight: 700;
+  text-align: left;
+  cursor: grab;
+  touch-action: none;
+  user-select: none;
+}
+
+#canva-free-filter-root.is-dragging .cf-title { cursor: grabbing; }
+#canva-free-filter-root .cf-title:focus-visible { outline: 2px solid var(--cf-accent-2); outline-offset: 3px; border-radius: 4px; }
+#canva-free-filter-root .cf-grip {
+  display: grid;
+  flex-shrink: 0;
+  place-items: center;
+  width: 22px;
+  height: 22px;
+  color: #fff;
+  background: linear-gradient(135deg, #7c3aed, #ec4899);
+  border-radius: 7px;
+  font-size: 13px;
+}
+
+#canva-free-filter-root .cf-body { padding: 13px 14px 14px; overflow: auto; }
+#canva-free-filter-root .cf-intro { margin: 0 0 12px; color: var(--cf-muted); font-size: 12px; }
+#canva-free-filter-root .cf-label { display: block; margin: 15px 0 6px; color: var(--cf-muted); font-size: 11px; font-weight: 600; }
+
+#canva-free-filter-root button {
+  color: inherit;
+  border: 0;
+  font: inherit;
+  cursor: pointer;
+}
+
+#canva-free-filter-root .cf-icon-button {
+  width: 25px;
+  height: 25px;
+  color: var(--cf-muted);
+  background: transparent;
+  border-radius: 7px;
+  font-size: 18px;
+  line-height: 1;
+}
+
+#canva-free-filter-root .cf-icon-button:hover { color: #fff; background: var(--cf-surface-2); }
+
+#canva-free-filter-root .cf-toggle {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  width: 100%;
+  padding: 10px 11px;
+  color: #fff;
+  background: var(--cf-surface-2);
+  border: 1px solid transparent;
+  border-radius: 10px;
+  text-align: left;
+  font-weight: 700;
+}
+
+#canva-free-filter-root .cf-toggle.is-on { background: linear-gradient(90deg, rgba(124, 58, 237, 0.55), rgba(139, 92, 246, 0.2)); border-color: rgba(167, 139, 250, 0.35); }
+#canva-free-filter-root .cf-toggle-dot { width: 10px; height: 10px; background: #716a7e; border-radius: 50%; box-shadow: 0 0 0 3px rgba(255,255,255,.06); }
+#canva-free-filter-root .cf-toggle.is-on .cf-toggle-dot { background: #c4b5fd; box-shadow: 0 0 0 3px rgba(196,181,253,.16), 0 0 11px rgba(196,181,253,.8); }
+
+#canva-free-filter-root .cf-segmented { display: grid; grid-template-columns: 1fr 1fr; gap: 3px; padding: 3px; background: #14121b; border-radius: 9px; }
+#canva-free-filter-root .cf-segmented button { padding: 6px 5px; color: var(--cf-muted); background: transparent; border-radius: 7px; font-size: 12px; }
+#canva-free-filter-root .cf-segmented button:hover { color: #fff; }
+#canva-free-filter-root .cf-segmented button.is-selected { color: #fff; background: var(--cf-surface-2); box-shadow: 0 1px 4px rgba(0,0,0,.25); }
+
+#canva-free-filter-root .cf-summary { margin-top: 14px; font-size: 12px; font-weight: 700; }
+#canva-free-filter-root .cf-status { margin-top: 3px; color: #b8f2ce; font-size: 11px; }
+#canva-free-filter-root .cf-status-warn { color: #f8d58a; }
+#canva-free-filter-root .cf-actions { display: flex; gap: 7px; margin-top: 13px; }
+#canva-free-filter-root .cf-secondary { flex: 1; padding: 7px 6px; color: var(--cf-muted); background: var(--cf-surface); border: 1px solid var(--cf-border); border-radius: 8px; font-size: 11px; }
+#canva-free-filter-root .cf-secondary:hover { color: #fff; background: var(--cf-surface-2); }
+#canva-free-filter-root .cf-note { margin: 12px 0 0; color: #8f879f; font-size: 10px; }
+#canva-free-filter-root.is-collapsed { width: 80px; border-radius: 14px; }
+#canva-free-filter-root.is-collapsed .cf-title-text, #canva-free-filter-root.is-collapsed .cf-body { display: none; }
+#canva-free-filter-root.is-collapsed .cf-header { padding: 11px; }
+
+.canva-free-filter-dimmed { opacity: 0.18 !important; filter: grayscale(1) !important; transition: opacity .16s ease, filter .16s ease; }
+.canva-free-filter-hidden { display: none !important; }
